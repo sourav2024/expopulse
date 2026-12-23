@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell and Node.js 20+. Runs the expopulse CLI through npx (no account, no telemetry, all checks local). Works in Claude Code, Codex and other agents that can run commands.
 metadata:
   author: sourav2024
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # ExpoPulse — Expo release & performance reviewer
@@ -32,13 +32,13 @@ Check `package.json` lists `expo`, and note: SDK version, `app.json` vs `app.con
 Write JSON outside the project so nothing is added to the user's tree:
 
 ```bash
-npx -y expopulse@0.2.0 analyze --json --no-cache > "${TMPDIR:-/tmp}/expopulse.json"
+npx -y expopulse@0.2.1 analyze --json --no-cache > "${TMPDIR:-/tmp}/expopulse.json"
 node scripts/summarize.mjs "${TMPDIR:-/tmp}/expopulse.json"
 ```
 
 - If the project already depends on `expopulse`, run `npx expopulse ...` to use its pinned version instead.
 - `--only expo,android,ios` (also `code`, `assets`, `dependencies`, `performance`) narrows the run to what the user asked about. `-c <dir>` points at a project in a subfolder (monorepos).
-- **Exit codes:** `0` clean, `1` findings at or above the configured threshold (default: any `error`) — that is a normal result, not a failure; `2` the tool itself failed — run `npx -y expopulse@0.2.0 doctor` and report the error.
+- **Exit codes:** `0` clean, `1` findings at or above the configured threshold (default: any `error`) — that is a normal result, not a failure; `2` the tool itself failed — run `npx -y expopulse@0.2.1 doctor` and report the error.
 - `summarize.mjs` (in this skill's directory) prints the score, release blockers, top rules by count, and estimated savings, so you never have to read a 1,000-finding JSON file raw. Use `--rule <id>` to list every finding of one rule.
 
 ### 3. Triage
@@ -61,8 +61,8 @@ Use `references/report-template.md`. Lead with release blockers, give file:line 
 
 Follow `references/fixing.md`. In short: clean git tree first, `fix --dry-run`, then apply **one approved rule at a time** with `fix --rule <id> --yes` (without `--yes` a non-interactive shell declines and exits 0, so nothing changes), record the backup id, re-run the analysis, and roll back with `fix --rollback <id>` if anything regresses. Never use `--no-backup`.
 
-Three ExpoPulse 0.2.0 fixes can break a working app. Remove these from the plan, and handle them by hand:
-- `assets/duplicate-image` when the removed copy is still `require`d, or is a native launcher layer
+ExpoPulse 0.2.1 no longer deletes these, but check the dry run for them anyway and handle any that appear by hand:
+- `assets/duplicate-image` when the removed copy is still `require`d (0.2.1 keeps it and lists it under `data.relink`), or is a native launcher layer
 - `assets/unused-asset` on `@2x`/`@3x`/`.ios`/`.android` variants of a referenced image
 
 Non-fixable findings are fixed by hand, with the user's approval, using the recommendation in the finding (for example `npx expo install --fix` for version mismatches).

@@ -1,6 +1,6 @@
 {
   "name": "expopulse",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Release-readiness, app-size and performance review for Expo / React Native apps, driven by the ExpoPulse analyzer.",
   "author": { "name": "sourav2024" },
   "license": "MIT",

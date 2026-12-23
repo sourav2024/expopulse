@@ -10,8 +10,8 @@
 4. Preview:
 
    ```bash
-   npx -y expopulse@0.2.0 fix --dry-run --no-cache
-   npx -y expopulse@0.2.0 fix --dry-run --no-cache --rule assets/unused-asset
+   npx -y expopulse@0.2.1 fix --dry-run --no-cache
+   npx -y expopulse@0.2.1 fix --dry-run --no-cache --rule assets/unused-asset
    ```
 
    Show the user the planned deletions and edits. Remove anything you could not verify from the plan. To keep a single file, ask the user whether to add an ignore glob to the config. Otherwise fix that one by hand.
@@ -21,14 +21,14 @@
 One rule at a time, with `--yes`. The agent's shell is not a TTY: without `--yes`, `fix` prints "Not an interactive terminal" and **exits 0 having changed nothing**.
 
 ```bash
-npx -y expopulse@0.2.0 fix --no-cache --yes --rule code/unused-import
+npx -y expopulse@0.2.1 fix --no-cache --yes --rule code/unused-import
 ```
 
 - Read the output. It reports files changed, bytes saved and a **backup id**. Write the backup id down.
 - Never pass `--no-backup`.
 - `--webp` converts PNG/JPEG to WebP and **does not update imports**. Avoid it unless the user wants to update every reference afterwards.
-- `assets/duplicate-image`: only auto-fix when the copy being removed is itself unreferenced and isn't a native resource (`android/**/res/`, `*.xcassets`). Otherwise re-point its `require`s at the kept copy by hand first. 0.2.0 doesn't update references and doesn't skip native launcher layers.
-- `assets/unused-asset`: in 0.2.0, remove `@2x`/`@3x`/`.ios`/`.android` variants of a referenced image from the plan. Metro loads them from the base `require`.
+- `assets/duplicate-image`: only auto-fix when the copy being removed is itself unreferenced and isn't a native resource (`android/**/res/`, `*.xcassets`). 0.2.1 keeps every referenced copy, deletes only unreferenced ones, lists the other referenced copies under `data.relink`, and skips native resource folders. It still doesn't update references: re-point the `relink` copies at the kept one by hand if you want them gone.
+- `assets/unused-asset`: `@2x`/`@3x`/`.ios`/`.android` variants of a referenced image count as used from 0.2.1 (Metro loads them from the base `require`). If the dry run still lists one, remove it from the plan.
 
 ## After
 
@@ -36,16 +36,16 @@ npx -y expopulse@0.2.0 fix --no-cache --yes --rule code/unused-import
 2. Re-run the analysis and compare:
 
    ```bash
-   npx -y expopulse@0.2.0 compare --save "${TMPDIR:-/tmp}/expopulse-before.json"   # do this before fixing
-   npx -y expopulse@0.2.0 compare --baseline "${TMPDIR:-/tmp}/expopulse-before.json" # after fixing
+   npx -y expopulse@0.2.1 compare --save "${TMPDIR:-/tmp}/expopulse-before.json"   # do this before fixing
+   npx -y expopulse@0.2.1 compare --baseline "${TMPDIR:-/tmp}/expopulse-before.json" # after fixing
    ```
 
 3. Run the project's own checks: `npx tsc --noEmit`, the tests, `npx expo export` or a dev build where possible. A deleted asset that was still referenced only fails at bundle time.
 4. If anything broke:
 
    ```bash
-   npx -y expopulse@0.2.0 fix --list-backups
-   npx -y expopulse@0.2.0 fix --rollback <backup-id>
+   npx -y expopulse@0.2.1 fix --list-backups
+   npx -y expopulse@0.2.1 fix --rollback <backup-id>
    ```
 
    Backups live in `.expopulse/backups/` inside the project. Suggest adding `.expopulse/` to `.gitignore` if it isn't there.

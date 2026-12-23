@@ -3,7 +3,7 @@
 ```markdown
 ## Expo review: <app name> (SDK <n>, <managed/CNG | bare>)
 
-ExpoPulse 0.2.0: <N> findings (<e> error, <w> warning, <i> info), score <s>/100.
+ExpoPulse 0.2.1: <N> findings (<e> error, <w> warning, <i> info), score <s>/100.
 Layers not applicable: <ios/android/...>. Notes: <app.config.ts not evaluated, pnpm sizes under-reported, …>
 
 ### Release blockers (<count>)

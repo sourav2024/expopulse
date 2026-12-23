@@ -133,7 +133,7 @@ Each is `render(result): string`. SARIF 2.1.0 maps severities and converts 0-bas
 - **Tests:** 80 Vitest tests in 4 files (46 are regression tests)
 - **Size:** about 10,800 lines in core + CLI
 - **CI:** Node 20, 22, 24; pack check; CLI smoke test
-- **Version:** 0.2.0 on npm (8 Aug 2026)
+- **Version:** 0.2.1 (23 Dec 2026)
 - **Fixers:** 8 built in
 
 ## Design FAQ
@@ -176,7 +176,6 @@ A substring search for the basename across source and config. Dynamically built 
 - `--no-backup` and `--no-cache` are currently ignored: Commander stores them as `backup: false` / `cache: false` but the commands read `noBackup` / `noCache`.
 - The path guard covers deletions and restores, not every modify fixer.
 - It is not purely static: evaluating a dynamic `app.config.js` runs project code through `@expo/config`.
-- npm serves v0.2.0 from August. The November fixes on `main` are unreleased.
 - Wire up the cache, or remove it, and fix the two ignored flags.
 - Most of the 59 rules have no dedicated test; coverage is strongest on regressions and scoring.
 - The Expo SDK table (SDK 49 to 54) needs manual updates.

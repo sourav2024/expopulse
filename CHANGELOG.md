@@ -10,6 +10,8 @@ released together.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-23
+
 ### Fixed
 
 - **`fix` no longer breaks the bundle when duplicate images are both in use.**
@@ -237,7 +239,8 @@ Standard semantic versioning, with these specifics:
 Scoring changes after 1.0 will be treated as breaking, since they change CI
 outcomes for unchanged projects.
 
-[Unreleased]: https://github.com/sourav2024/expopulse/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/sourav2024/expopulse/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/sourav2024/expopulse/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/sourav2024/expopulse/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/sourav2024/expopulse/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/sourav2024/expopulse/releases/tag/v0.1.0

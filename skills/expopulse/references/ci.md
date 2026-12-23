@@ -5,7 +5,7 @@
 Pin the version: rule IDs and scores can change before 1.0.
 
 ```yaml
-- run: npx -y expopulse@0.2.0 analyze --format sarif --fail-on error
+- run: npx -y expopulse@0.2.1 analyze --format sarif --fail-on error
 - uses: github/codeql-action/upload-sarif@v3
   if: always()
   with:
@@ -19,8 +19,8 @@ Pin the version: rule IDs and scores can change before 1.0.
 ## Baseline (track drift without fixing everything first)
 
 ```bash
-npx -y expopulse@0.2.0 compare --save expopulse-baseline.json      # commit this file
-npx -y expopulse@0.2.0 compare --baseline expopulse-baseline.json  # in CI or locally
+npx -y expopulse@0.2.1 compare --save expopulse-baseline.json      # commit this file
+npx -y expopulse@0.2.1 compare --baseline expopulse-baseline.json  # in CI or locally
 ```
 
 `compare` reports the score delta and new or resolved findings. It always exits 0 unless it fails. To make CI fail, use `analyze --fail-on`/`--min-score`.
